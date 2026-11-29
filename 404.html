@@ -4,33 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>404 — Страница не найдена · Roastery</title>
+<meta name="description" content="Страница не найдена. Вернитесь на главную Roastery — кофе свежей обжарки в Москве.">
+<link rel="canonical" href="https://profilecoffee.ru/404.html">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<script>
-// Перенаправляем на главную
-var path = window.location.pathname;
-if (path !== "/" && path !== "/index.html") {
-  sessionStorage.setItem("redirect", path);
-}
-window.location.replace("https://profilecoffee.ru/");
-</script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0A1422;color:#EAF0F8;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:2rem;}
-.wrap{max-width:480px;}
-.num{font-size:clamp(5rem,15vw,8rem);font-weight:700;line-height:1;color:#5C82B8;margin-bottom:1rem;}
-h1{font-size:clamp(1.2rem,3vw,1.5rem);font-weight:600;margin-bottom:0.75rem;}
-p{font-size:0.95rem;color:rgba(234,240,248,0.6);margin-bottom:2rem;line-height:1.6;}
-a{display:inline-block;background:#15315B;color:#EAF0F8;text-decoration:none;padding:0.85rem 2rem;font-size:0.85rem;font-weight:600;letter-spacing:0.05em;transition:background 0.2s;}
-a:hover{background:#5C82B8;}
+:root { --bg:#ECE2CD; --paper:#FAF3E1; --ink:#1B1410; --muted:#87705A; --accent:#B23A28; --font:'Space Grotesk',system-ui,sans-serif; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--font); background:var(--bg); color:var(--ink); min-height:100vh; display:flex; align-items:center; justify-content:center; }
+.container { text-align:center; padding:40px; max-width:500px; }
+h1 { font-size:120px; font-weight:700; color:var(--accent); line-height:1; margin-bottom:20px; }
+p { font-size:18px; color:var(--muted); margin-bottom:30px; line-height:1.6; }
+a { display:inline-block; padding:14px 32px; background:var(--accent); color:var(--paper); text-decoration:none; border-radius:8px; font-weight:600; font-size:16px; }
+a:hover { background:#8A2C1F; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="num">404</div>
-  <h1>Страница не найдена</h1>
-  <p>Такой страницы нет. Возможно, ссылка устарела или была допущена опечатка.</p>
-  <a href="https://profilecoffee.ru/">На главную →</a>
+<div class="container">
+  <h1>404</h1>
+  <p>Такой страницы нет.<br>Возможно, она переехала или была удалена.</p>
+  <a href="/">На главную</a>
 </div>
 </body>
 </html>
