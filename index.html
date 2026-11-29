@@ -19,6 +19,7 @@
 <meta property="og:image" content="https://profilecoffee.ru/img/hero.jpg" />
 <link rel="canonical" href="https://profilecoffee.ru/" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://profilecoffee.ru/img/hero.jpg">
 <meta name="twitter:title" content="Roastery — кофе свежей обжарки" />
 <meta name="twitter:description" content="Кофе свежей обжарки. Ростерия в Москве: для дома, кофеен и под ваш бренд." />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -1644,7 +1645,7 @@ window.POSTS = [
 <script>// @ds-adherence-ignore -- omelette starter scaffold (raw elements/hex/px by design)
 /* BEGIN USAGE */
 /**
- * <image-slot> — user-fillable image placeholder.
+ * <image-slot loading="lazy"> — user-fillable image placeholder.
  *
  * Drop this into a deck, mockup, or page wherever you want the user to
  * supply an image. You control the slot's shape and size; the user fills it
@@ -1685,8 +1686,8 @@ window.POSTS = [
  * Usage:
  *   <image-slot id="hero"   style="width:800px;height:450px" shape="rounded" radius="20"
  *               placeholder="Drop a hero image"></image-slot>
- *   <image-slot id="avatar" style="width:120px;height:120px" shape="circle"></image-slot>
- *   <image-slot id="kite"   style="width:300px;height:300px"
+ *   <image-slot loading="lazy" id="avatar" style="width:120px;height:120px" shape="circle"></image-slot>
+ *   <image-slot loading="lazy" id="kite"   style="width:300px;height:300px"
  *               mask="polygon(50% 0, 100% 50%, 50% 100%, 0 50%)"></image-slot>
  */
 /* END USAGE */
@@ -1703,7 +1704,7 @@ window.POSTS = [
   const ACCEPT = ['image/png', 'image/jpeg', 'image/webp', 'image/avif'];
 
   // ── Shared sidecar store ────────────────────────────────────────────────
-  // One fetch + immediate write-on-change for every <image-slot> on the
+  // One fetch + immediate write-on-change for every <image-slot loading="lazy"> on the
   // page. Reads via fetch() so viewing works anywhere the HTML and sidecar
   // are served together; writes go through window.omelette.writeFile, which
   // the host allowlists to *.state.json basenames only.
@@ -1814,8 +1815,8 @@ window.POSTS = [
     '  -webkit-user-drag:none;user-select:none;touch-action:none}' +
     // Reframe mode (double-click): the full image spills past the mask. The
     // spill layer is sized to the IMAGE bounds so its corners are where the
-    // resize handles belong. The ghost <img> inside is translucent; the real
-    // clipped <img> underneath shows the opaque in-mask crop.
+    // resize handles belong. The ghost <img alt="Roastery"> inside is translucent; the real
+    // clipped <img alt="Roastery"> underneath shows the opaque in-mask crop.
     '.spill{position:absolute;transform:translate(-50%,-50%);display:none;z-index:1;' +
     '  cursor:grab;touch-action:none}' +
     ':host([data-panning]) .spill{cursor:grabbing}' +
@@ -1880,14 +1881,14 @@ window.POSTS = [
       root.innerHTML =
         '<style>' + stylesheet + '</style>' +
         '<div class="frame" part="frame">' +
-        '  <img part="image" alt="" draggable="false" style="display:none">' +
+        '  <img part="image" alt="Roastery" draggable="false" style="display:none">' +
         '  <div class="empty" part="empty">' + icon +
         '    <div class="cap"></div>' +
         '    <div class="sub">or <u>browse files</u></div></div>' +
         '  <div class="ring" part="ring"></div>' +
         '</div>' +
         '<div class="spill">' +
-        '  <img class="ghost" alt="" draggable="false">' +
+        '  <img class="ghost" alt="Roastery" draggable="false">' +
         '  <div class="handle" data-c="nw"></div><div class="handle" data-c="ne"></div>' +
         '  <div class="handle" data-c="sw"></div><div class="handle" data-c="se"></div>' +
         '</div>' +
@@ -2026,7 +2027,7 @@ window.POSTS = [
       // cannot persist, and two id-less slots would share nothing.
       if (!this.id && !ImageSlot._warned) {
         ImageSlot._warned = true;
-        console.warn('<image-slot> without an id will not persist its dropped image.');
+        console.warn('<image-slot loading="lazy"> without an id will not persist its dropped image.');
       }
       this.addEventListener('dragenter', this);
       this.addEventListener('dragover', this);
@@ -2134,7 +2135,7 @@ window.POSTS = [
       } catch (err) {
         if (gen !== this._gen) return;
         this._setError('Could not read that image.');
-        console.warn('<image-slot> ingest failed:', err);
+        console.warn('<image-slot loading="lazy"> ingest failed:', err);
       }
     }
 
@@ -2887,7 +2888,7 @@ function NavBar({ route, navigate, theme, setTheme }) {
       <header className="nav">
         <div className="nav-inner">
           <a className="nav-logo" href="#" onClick={(e) => { e.preventDefault(); navigate("home"); }}>
-            <img src="/img/logo.svg" alt={window.BRAND} />
+            <img src="/img/logo.svg" alt="Roastery — логотип ростерии" />
             <div>
               <div>{window.BRAND.toLowerCase()}</div>
               <small>coffee roasters · moscow</small>
@@ -3234,7 +3235,7 @@ function HomeCollab({ navigate }) {
       <div className="collab-grid">
         <div className="collab-photo">
           <div className="badge">limited · коллаборация</div>
-          <image-slot id="collab-photo-1" class="collab-photo-slot" shape="rect" fit="cover" src="/img/collab.jpg" placeholder="Фото коллаб-пачки"></image-slot>
+          <image-slot loading="lazy" id="collab-photo-1" class="collab-photo-slot" shape="rect" fit="cover" src="/img/collab.jpg" placeholder="Фото коллаб-пачки"></image-slot>
         </div>
         <div className="collab-info">
           <div className="partner">{window.BRAND} × партнёр</div>
@@ -3255,9 +3256,9 @@ function HomeGallery() {
       <div className="eyebrow">Из ростерии</div>
       <h2 className="h2" style={{maxWidth:"18ch", marginTop: 14, marginBottom: 36}}>Зерно, обжарка, чашка</h2>
       <div className="gallery-grid">
-        <image-slot id="home-photo-1" class="g-slot g-tall" shape="rounded" radius="14" src="/img/gallery-1.jpg" placeholder="Фото зёрен / обжарки"></image-slot>
-        <image-slot id="home-photo-3" src="/img/gallery-3.jpg" class="g-slot" shape="rounded" radius="14" placeholder="Зелёное зерно"></image-slot>
-        <image-slot id="home-photo-4" src="/img/gallery-4.jpg" class="g-slot g-wide" shape="rounded" radius="14" placeholder="Ростер"></image-slot>
+        <image-slot loading="lazy" id="home-photo-1" class="g-slot g-tall" shape="rounded" radius="14" src="/img/gallery-1.jpg" placeholder="Фото зёрен / обжарки"></image-slot>
+        <image-slot loading="lazy" id="home-photo-3" src="/img/gallery-3.jpg" class="g-slot" shape="rounded" radius="14" placeholder="Зелёное зерно"></image-slot>
+        <image-slot loading="lazy" id="home-photo-4" src="/img/gallery-4.jpg" class="g-slot g-wide" shape="rounded" radius="14" placeholder="Ростер"></image-slot>
       </div>
     </section>
   );
@@ -3341,7 +3342,7 @@ function CatalogScreen({ navigate }) {
     <React.Fragment>
       <section className="section tight" style={{paddingBottom: 0, borderTop:"none"}}>
         <div className="eyebrow">Каталог · {window.COFFEES.length} позиции</div>
-        <h1 className="h1" style={{maxWidth:"14ch"}}>Кофе, который мы сейчас обжариваем.</h1>
+        <h2 className="h1" style={{maxWidth:"14ch"}}>Кофе, который мы сейчас обжариваем.</h2>
         <p className="lede" style={{marginTop: 18}}>
           Свежая обжарка небольшими партиями. Цены и наличие уточняйте у Данилы — по телефону, на почте или в Telegram.
         </p>
@@ -3419,7 +3420,7 @@ function ProductScreen({ id, navigate }) {
       <section className="pdp">
         <div className="pdp-image">
           <div className="label-top">{coffee.num} · {coffee.category}</div>
-          <image-slot id={"pdp-photo-" + coffee.id} class="pdp-slot" shape="rounded" radius="8" placeholder={"Фото · " + coffee.name}></image-slot>
+          <image-slot loading="lazy" id={"pdp-photo-" + coffee.id} class="pdp-slot" shape="rounded" radius="8" placeholder={"Фото · " + coffee.name}></image-slot>
           <div className="label-bot">обжарка: {coffee.roast.toLowerCase()}</div>
           <div className="label-bot r">{coffee.weight}</div>
         </div>
@@ -3429,7 +3430,7 @@ function ProductScreen({ id, navigate }) {
             <span style={{margin:"0 8px"}}>/</span>
             <span>{coffee.name}</span>
           </div>
-          <h1>{coffee.name}</h1>
+          <h2>{coffee.name}</h2>
           {coffee.sub ? <div className="mono" style={{fontSize:13, color:"var(--muted)", textTransform:"uppercase", letterSpacing:"0.08em", marginTop:-18}}>{coffee.sub}</div> : null}
           <p className="lede" style={{margin:0}}>{coffee.desc}</p>
 
@@ -3523,9 +3524,9 @@ function AboutScreen({ navigate }) {
     <React.Fragment>
       <section className="section" style={{borderTop:"none"}}>
         <div className="eyebrow">О бренде</div>
-        <h1 className="h1" style={{maxWidth:"14ch"}}>
+        <h2 className="h1" style={{maxWidth:"14ch"}}>
           Обжариваем кофе небольшими партиями.
-        </h1>
+        </h2>
         <p className="lede" style={{marginTop: 24}}>
           {window.BRAND} — небольшая ростерия в Москве. Мы обжариваем кофе для дома, для кофеен и под чужие бренды, и каждую партию пробуем сами.
         </p>
@@ -3580,7 +3581,7 @@ function WholesaleScreen({ navigate }) {
     <React.Fragment>
       <section className="section" style={{borderTop:"none", background:"var(--ink)", color:"var(--bg)"}}>
         <div className="eyebrow" style={{color:"rgba(236,226,205,0.6)"}}>Для кофеен и офисов</div>
-        <h1 className="h1" style={{maxWidth:"14ch"}}>Опт без анонимных мешков.</h1>
+        <h2 className="h1" style={{maxWidth:"14ch"}}>Опт без анонимных мешков.</h2>
         <p className="lede" style={{marginTop:24, color:"rgba(236,226,205,0.8)"}}>
           Поставляем свежеобжаренный кофе в кофейни и офисы. Прозрачные цены, свой профиль обжарки, обучение бариста — всё в одном месте.
         </p>
@@ -3706,7 +3707,7 @@ function ContactsScreen({ navigate }) {
     <React.Fragment>
       <section className="section" style={{borderTop:"none"}}>
         <div className="eyebrow">Контакты</div>
-        <h1 className="h1">Заходите. Или пишите.</h1>
+        <h2 className="h1">Заходите. Или пишите.</h2>
         <p className="lede" style={{marginTop:18}}>
           Ростерия и шоурум в Москве. Если хочется на дегустацию или забрать кофе самовывозом — заранее напишите в телеграм, чтобы мы подгадали обжарку.
         </p>
@@ -3748,7 +3749,7 @@ function BlogScreen({ navigate }) {
     <React.Fragment>
       <section className="section" style={{borderTop:"none"}}>
         <div className="eyebrow">Журнал</div>
-        <h1 className="h1" style={{maxWidth:"14ch"}}>Заметки из ростерии, с ферм и из чашки.</h1>
+        <h2 className="h1" style={{maxWidth:"14ch"}}>Заметки из ростерии, с ферм и из чашки.</h2>
         <p className="lede" style={{marginTop:18}}>
           Короткие и практичные заметки о том, как выбрать, хранить и готовить кофе.
         </p>
@@ -3819,7 +3820,7 @@ function BlogPostScreen({ slug, navigate }) {
           <span style={{margin:"0 10px"}}>/</span>
           <span>{post.tag}</span>
         </div>
-        <h1 className="h1" style={{maxWidth: "20ch"}}>{post.title}</h1>
+        <h2 className="h1" style={{maxWidth: "20ch"}}>{post.title}</h2>
         <p className="lede" style={{marginTop: 24, maxWidth:"56ch"}}>{post.lede}</p>
         <div className="meta mono" style={{marginTop: 18, fontSize: 12, color:"var(--muted)", textTransform:"uppercase", letterSpacing:"0.08em"}}>
           {post.date} · {post.read} · {post.tag}
@@ -3961,7 +3962,7 @@ function LegalScreen({ navigate }) {
   return (
     <section className="section" style={{borderTop:"none"}}>
       <div className="eyebrow">Документы</div>
-      <h1 className="h1" style={{maxWidth:"16ch"}}>Оферта, конфиденциальность, реквизиты</h1>
+      <h2 className="h1" style={{maxWidth:"16ch"}}>Оферта, конфиденциальность, реквизиты</h2>
       <p className="lede" style={{marginTop:18}}>ИП Покровский Данила · ИНН 7700000000</p>
 
       <div className="filters" style={{marginTop:32, marginBottom: 32}}>
@@ -3985,7 +3986,7 @@ function DeliveryScreen({ navigate }) {
     <div>
       <section style={{background:"var(--accent)", color:"var(--accent-ink)", padding:"60px var(--pad-x) 48px"}}>
         <div className="eyebrow" style={{opacity:0.7, marginBottom:12}}>Доставка и оплата</div>
-        <h1 className="h1" style={{color:"var(--accent-ink)", maxWidth:"20ch"}}>Отправляем по всей России</h1>
+        <h2 className="h1" style={{color:"var(--accent-ink)", maxWidth:"20ch"}}>Отправляем по всей России</h2>
         <p style={{fontSize:"clamp(15px,1.3vw,17px)", lineHeight:1.7, maxWidth:"52ch", marginTop:16, opacity:0.85}}>
           Курьером по Москве, транспортными компаниями и Почтой России в другие города. Сроки и стоимость сообщим при оформлении заказа.
         </p>
